@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elev-Arte - Formulario de Autodescubrimiento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+        
+        /* --- RESET Y ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            background-image: radial-gradient(circle, #1a1a1a, #000000 80%);
+            color: #FFFFFF;
+            font-family: 'HP Simplified', 'Montserrat', sans-serif;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        /* --- CONTENEDOR Y DISEÑO PRINCIPAL --- */
+        .container { max-width: 800px; margin: 0 auto; }
+        .logo { text-align: center; margin-bottom: 2rem; }
+        .logo img { max-width: 220px; filter: drop-shadow(0 0 10px rgba(255, 237, 0, 0.3)); }
+        h1, h2 { font-family: 'HP Simplified', 'Montserrat', sans-serif; font-weight: bold; color: #FFED00; text-align: center; }
+        h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+        h2 { font-size: 1.8rem; padding-bottom: 0.75rem; margin-bottom: 2rem; border-bottom: 1px solid #444; display: inline-block; }
+        .section-header { text-align: center; }
+        .intro-text { text-align: center; margin-bottom: 3rem; font-size: 1.1rem; color: #cccccc; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        /* --- ESTILOS DEL FORMULARIO --- */
+        .form-group { background-color: #111; padding: 1.5rem 2rem; margin-bottom: 2rem; border-radius: 8px; border-left: 4px solid #FFED00; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+        .question-title { display: block; font-weight: bold; margin-bottom: 1.2rem; font-size: 1.2rem; color: #f0f0f0; }
+        
+        /* Inputs de Contacto */
+        .contact-input { width: 100%; padding: 12px 15px; background-color: #1C1C1C; border: 1px solid #555; border-radius: 5px; color: #fff; font-family: 'HP Simplified', 'Montserrat', sans-serif; font-size: 1rem; }
+        .contact-input:focus { outline: none; border-color: #FFED00; box-shadow: 0 0 10px rgba(255, 237, 0, 0.5); }
+        .contact-label { display: block; margin-bottom: 0.5rem; color: #ccc; font-weight: bold; }
+        
+        /* Opciones de Radio y Checkbox */
+        .option { margin-bottom: 0.8rem; }
+        .option input[type="checkbox"], .option input[type="radio"] { display: none; }
+        .option label { display: block; padding: 12px 18px; border: 1px solid #444; border-radius: 5px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option label:hover { background-color: #2a2a2a; border-color: #FFED00; }
+        .option input:checked + label { background-color: #FFED00; color: #000; border-color: #FFED00; font-weight: bold; }
+
+        /* Botón de Envío */
+        .submit-btn { padding: 1rem 2rem; background-color: #FFED00; color: #000; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; width: 100%; margin-top: 1rem; }
+        .submit-btn:hover { background-color: #FFFFFF; transform: scale(1.02); }
+
+        /* --- FOOTER --- */
+        .footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #333; }
+        .footer h3 { color: #FFED00; font-weight: bold; margin-bottom: 1.5rem; }
+        .social-link { display: inline-flex; align-items: center; text-decoration: none; color: #ddd; margin: 10px 15px; transition: color 0.3s; }
+        .social-link:hover { color: #FFED00; }
+        .social-link i { font-size: 1.8rem; color: #FFED00; margin-right: 10px; }
+
+        /********************************************/
+        /* REGLAS MEJORADAS PARA DISEÑO RESPONSIVE  */
+        /********************************************/
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+                font-size: 16px; 
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .logo img {
+                max-width: 180px;
+            }
+
+            h1 {
+                font-size: 1.6rem; 
+                line-height: 1.1;
+            }
+
+            h2 {
+                font-size: 1.1rem;
+            }
+
+            .intro-text, .question-title {
+                font-size: 1rem;
+            }
+
+            .form-group {
+                padding: 1.2rem;
+            }
+            
+            .submit-btn {
+                padding: 0.9rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            .footer div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-link {
+                margin: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">
+            <img src="images/elev-arte-logo-pagina.png" alt="Logo Elev-Arte">
+        </div>
+
+        <h1>CONECTA CON LA MÚSICA Y EL ARTE</h1>
+        <p class="intro-text">
+            ¡Hola! Responde estas breves preguntas para descubrir tu perfil creativo y cómo la identidad visual puede potenciar a los artistas que te gustan.
+        </p>
+
+        <form id="artist-form" action="https://formspree.io/f/xeordvvl" method="POST">
+           <!-- SECCIÓN DE CONTACTO -->
+            <div class="section-header"><h2>Tus Datos</h2></div>
+            <div class="form-group">
+                <label for="nombre" class="contact-label">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="contact-input" placeholder="Tu nombre" required style="margin-bottom: 1rem;">
+                
+                <label for="correo" class="contact-label">Email</label>
+                <input type="email" id="correo" name="correo" class="contact-input" placeholder="Tu correo electrónico" required style="margin-bottom: 1rem;">
+            </div>
+
+            <!-- INICIO DEL NUEVO FORMULARIO CORTO -->
+            <div class="section-header"><h2>Tu Perfil Creativo</h2></div>
+
+            <div class="form-group">
+                <label class="question-title">1. ¿Qué emoción te conecta más con la música?</label>
+                <div class="option"><input type="radio" id="q1a" name="emocion_general" value="alegria"><label for="q1a">Alegría y Energía</label></div>
+                <div class="option"><input type="radio" id="q1b" name="emocion_general" value="nostalgia"><label for="q1b">Nostalgia y Calma</label></div>
+                <div class="option"><input type="radio" id="q1c" name="emocion_general" value="fuerza"><label for="q1c">Fuerza e Intensidad</label></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="question-title">2. Si tu música favorita fuera una imagen, ¿qué verías?</label>
+                <div class="option"><input type="radio" id="q2a" name="visual_musica" value="colores_vibrantes"><label for="q2a">Colores vibrantes y formas geométricas</label></div>
+                <div class="option"><input type="radio" id="q2b" name="visual_musica" value="paisajes_naturales"><label for="q2b">Paisajes naturales y tonos tierra</label></div>
+                <div class="option"><input type="radio" id="q2c" name="visual_musica" value="escenas_urbanas"><label for="q2c">Escenas urbanas y luces de neón</label></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="question-title">3. ¿Qué tan importante crees que es la imagen de un artista (logo, portadas, estilo)?</label>
+                <div class="option"><input type="radio" id="q3a" name="importancia_imagen" value="fundamental"><label for="q3a">Es fundamental, define al artista.</label></div>
+                <div class="option"><input type="radio" id="q3b" name="importancia_imagen" value="ayuda"><label for="q3b">Ayuda, pero la música es lo principal.</label></div>
+                <div class="option"><input type="radio" id="q3c" name="importancia_imagen" value="no_importa"><label for="q3c">Realmente no me fijo en eso.</label></div>
+            </div>
+
+            <div class="form-group">
+                <label class="question-title">4. ¿Cómo descubres nuevos artistas principalmente?</label>
+                <div class="option"><input type="radio" id="q4a" name="descubrimiento" value="redes_sociales"><label for="q4a">Redes Sociales (TikTok, Instagram)</label></div>
+                <div class="option"><input type="radio" id="q4b" name="descubrimiento" value="playlists"><label for="q4b">Playlists y Plataformas de Streaming</label></div>
+                <div class="option"><input type="radio" id="q4c" name="descubrimiento" value="amigos"><label for="q4c">Recomendaciones de amigos</label></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="question-title">5. ¿Te gustaría recibir más información sobre Elev-Arte?</label>
+                <div class="option"><input type="radio" id="q5a" name="mas_info" value="si"><label for="q5a">¡Sí, por favor!</label></div>
+                <div class="option"><input type="radio" id="q5b" name="mas_info" value="no"><label for="q5b">No, gracias.</label></div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Enviar Mis Respuestas</button>
+
+        </form>
+
+        <footer class="footer">
+            <h3>CONTACTO Y REDES</h3>
+            <div>
+                <a href="https://www.instagram.com/elev_arteoficial" target="_blank" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                    <span>elev_arteoficial</span>
+                </a>
+                <a href="https://www.elevarte.cl" target="_blank" class="social-link">
+                    <i class="fas fa-globe"></i>
+                    <span>www.elevarte.cl</span>
+                </a>
+                <a href="mailto:elevartevalparaiso@gmail.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>elevartevalparaiso@gmail.com</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
